@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="혼인신고 시기에 따라 2024~2026년 결혼세액공제와 2027년 혼인지원금 예상 혜택을 확인하세요.">
+<title>2027년 혼인지원금 간편 확인기</title>
+<style>
+:root{color-scheme:light;--navy:#132749;--blue:#1d5eab;--pale:#eff6ff;--line:#dbe3ec;--muted:#54647a;--green:#167344;--ink:#182437;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;padding:24px 12px 36px;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;line-height:1.55}
+main{max-width:720px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,36px);box-shadow:0 8px 28px #1327490a}
+h1{color:var(--navy);margin:0;font-size:clamp(22px,5vw,30px);letter-spacing:-.035em;line-height:1.3}
+.intro{font-size:14px;color:var(--muted);margin:8px 0 26px}
+fieldset{border:0;padding:0;margin:0 0 24px;min-width:0}legend{font-size:17px;font-weight:750;color:var(--navy);margin-bottom:10px;letter-spacing:-.02em}
+.options{display:grid;gap:8px}.option{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:11px;padding:12px 14px;cursor:pointer;min-height:48px;transition:background .12s,border-color .12s;line-height:1.4;font-size:15px;overflow-wrap:anywhere}
+.option:hover{background:#f8fbff}.option:has(input:checked){border:1.5px solid var(--blue);background:var(--pale);padding:11.5px 13.5px;color:var(--navy);font-weight:700}.option:focus-within{outline:2px solid #6ba4e8;outline-offset:2px}
+input[type=radio]{width:19px;height:19px;min-width:19px;accent-color:var(--blue);margin:0}
+.result{background:#eff9f3;border:1px solid #cce6d5;border-radius:16px;padding:20px;margin:4px 0 14px;scroll-margin-top:10px}.result[data-tone=neutral]{background:#f5f7fa;border-color:var(--line)}
+.result-label{font-size:14px;font-weight:700;color:var(--muted)}.amount{font-size:clamp(26px,6vw,37px);font-weight:850;letter-spacing:-.045em;color:var(--green);line-height:1.25;margin:6px 0 9px;overflow-wrap:anywhere}.result[data-tone=neutral] .amount{color:#47566a}.detail{margin:0;font-size:14px;line-height:1.65}
+.notice{color:var(--muted);font-size:12.5px;line-height:1.6;margin:10px 0 18px}
+.actions{display:flex;gap:10px;align-items:stretch}.actions button{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:11px 17px;background:#fff;color:var(--navy);font-weight:700;cursor:pointer}.actions button:hover{background:var(--pale)}.actions button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.actions button.primary{background:var(--navy);color:white;border-color:var(--navy);flex:1}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px;font-size:12.5px;color:var(--muted)}footer a{color:var(--blue);text-underline-offset:3px}footer p{margin:6px 0}#copyStatus{min-height:1.3em;font-size:12px;margin-top:8px;color:var(--green)}
+@media(max-width:420px){body{padding:12px 8px 24px}main{padding:18px 16px;border-radius:16px}.option{font-size:14px}.result{padding:16px}.actions button{padding:10px 12px}}
+@media print{body{background:#fff;padding:0}main{border:0;box-shadow:none;max-width:100%;padding:12px}.actions,#copyStatus{display:none}a{color:inherit}}
+</style>
+</head>
+<body>
+<main>
+<h1>혼인지원금 간편 확인</h1>
+<p class="intro">혼인신고 시기에 따른 예상 혜택 확인 · 2026년 12월 23일 정부 발표 기준</p>
+<form id="checker">
+<fieldset>
+<legend>혼인신고 시기</legend>
+<div class="options">
+<label class="option"><input type="radio" name="period" value="before">2023년 이전</label>
+<label class="option"><input type="radio" name="period" value="tax" checked>2024~2026년</label>
+<label class="option"><input type="radio" name="period" value="first">2027년 1~6월</label>
+<label class="option"><input type="radio" name="period" value="second">2027년 7월 이후</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>혼인신고 여부</legend>
+<div class="options">
+<label class="option"><input type="radio" name="registered" value="yes" checked>신고 완료 또는 해당 기간 신고 예정</label>
+<label class="option"><input type="radio" name="registered" value="no">결혼식만 진행하고 혼인신고하지 않음</label>
+</div>
+</fieldset>
+<section class="result" id="result" aria-live="polite" aria-atomic="true" data-tone="positive">
+<div class="result-label">예상 지원 혜택</div>
+<div class="amount" id="amount">최대 100만 원</div>
+<p class="detail" id="detail">기존 혼인세액공제 대상 기간입니다. 실제 공제액은 각자의 세액에 따라 달라집니다.</p>
+</section>
+<p class="notice">본 확인기는 신고 시기만을 기준으로 한 모의 안내입니다. 혼인 이력, 국적, 중복수급 등 세부 조건을 모두 심사한 것은 아니며, 2027년 제도는 최종 사업 공고를 확인해야 합니다.</p>
+<div class="actions"><button type="button" id="reset">다시 선택</button><button type="button" class="primary" id="copy">결과 복사</button></div>
+<div id="copyStatus" role="status" aria-live="polite"></div>
+</form>
+<footer>
+<strong>공식 근거</strong>
+<p><a href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156794927" target="_blank" rel="noopener noreferrer">인구전략위원회: 2027년 꼭 챙겨야 할 인구정책 22선</a> (2026.12.22.)</p>
+<p><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1027283531" target="_blank" rel="noopener noreferrer">국가법령정보센터: 조세특례제한법 제92조</a></p>
+<p>개인정보 입력 및 외부 전송 없이 브라우저에서 바로 확인됩니다.</p>
+</footer>
+</main>
+<script>
+"use strict";
+const form=document.getElementById("checker");
+const amount=document.getElementById("amount");
+const detail=document.getElementById("detail");
+const result=document.getElementById("result");
+const status=document.getElementById("copyStatus");
+function evaluate(period,registered){
+ if(registered==="no") return {amount:"현재 대상 아님",detail:"결혼식만으로는 지원 대상이 되지 않습니다. 혼인신고를 한 뒤 신고 시기에 해당하는 제도를 확인하세요.",tone:"neutral"};
+ if(period==="before") return {amount:"해당 기간 대상 아님",detail:"2024~2026년 혼인세액공제 및 2027년 신규 혼인지원금의 혼인신고 대상 기간에 포함되지 않습니다.",tone:"neutral"};
+ if(period==="tax") return {amount:"최대 100만 원",detail:"기존 혼인세액공제 대상 기간입니다. 배우자 각각 최대 50만 원을 1회 공제받을 수 있으며, 실제 공제액은 각자의 세액에 따라 달라집니다.",tone:"positive"};
+ if(period==="first") return {amount:"100만 원 지원 예정",detail:"2027년 1월 1일 이후 혼인신고 대상 기간에 해당합니다. 개인별 50만 원씩 부부 합산 100만 원의 지원이 예정되어 있으며, 신청·지급은 2027년 7월 이후 예정입니다.",tone:"positive"};
+ return {amount:"100만 원 지원 예정",detail:"2027년 7월 이후 혼인신고 대상 기간에 해당합니다. 개인별 50만 원씩 부부 합산 100만 원의 지원이 예정되어 있습니다. 최종 신청 기간과 지급 요건은 정부 공고를 확인하세요.",tone:"positive"};
+}
+function refresh(){
+ const data=new FormData(form);
+ const info=evaluate(data.get("period"),data.get("registered"));
+ amount.textContent=info.amount;detail.textContent=info.detail;result.dataset.tone=info.tone;status.textContent="";
+}
+form.addEventListener("change",refresh);
+document.getElementById("reset").addEventListener("click",()=>{form.reset();refresh();form.querySelector("input:checked").focus()});
+document.getElementById("copy").addEventListener("click",async()=>{
+ const message="혼인지원금 간편 확인\n예상 혜택: "+amount.textContent+"\n"+detail.textContent+"\n※ 2026년 12월 23일 발표 기준 모의 확인입니다.";
+ try{if(!navigator.clipboard||!window.isSecureContext)throw Error("clipboard");await navigator.clipboard.writeText(message);status.textContent="결과를 복사했습니다."}
+ catch{const area=document.createElement("textarea");area.value=message;area.setAttribute("readonly","");area.style.position="fixed";area.style.left="-9999px";document.body.append(area);area.select();let copied=false;try{copied=document.execCommand("copy")}catch{}area.remove();status.textContent=copied?"결과를 복사했습니다.":"복사할 수 없습니다. 결과 문구를 직접 선택해 복사해 주세요.";}
+});
+form.addEventListener("submit",e=>e.preventDefault());
+refresh();
+</script>
+</body>
+</html>
